@@ -1,6 +1,7 @@
 import os
 import requests
 import json
+import urllib.parse
 import webbrowser
 import subprocess
 from dotenv import load_dotenv
@@ -439,7 +440,8 @@ class SwastikaBroker:
             raise ValueError("Database credentials missing from .env.")
             
         print(f"Validating database configuration. Driver: {driver}")
-        conn_str = f"mssql+pyodbc://{username}:{password}@{host}:{port}/{db_name}?driver={driver.replace(' ', '+')}"
+        encoded_password = urllib.parse.quote_plus(password)
+        conn_str = f"mssql+pyodbc://{username}:{encoded_password}@{host}:{port}/{db_name}?driver={driver.replace(' ', '+')}"
         try:
             self._engine = create_engine(conn_str)
             Base.metadata.create_all(self._engine)
