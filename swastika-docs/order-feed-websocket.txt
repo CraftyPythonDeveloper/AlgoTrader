@@ -1,0 +1,80 @@
+OrderFeed Websocket 
+Ver. 1.0. 0 
+Swastika Investmart Ltd. 
+Order Feed WebSocket 
+URL : wss://mrkdata.swastika.co.in/OrderFeedWSServer 
+Connection Request 
+t - Trans Type “c” 
+uid -  company’s username 
+apikey – company’s APIKey 
+apisecret – company’s APISecret 
+source - source of the request 
+Sample Request : 
+{"t":"c","apikey":"abc@123","apisecret":"Wdchj3ksddf343S#","cid":"company1","source":"API"} 
+Sample Response : 
+{"t":"c","cid":" company1","s":"nk","msg":"Invalid Partner User info"} 
+{"t":"c","cid":" company1","s":"nk","msg":"Invalid secret info"} 
+Success Response : 
+{"t":"c","cid":" company1","instanceid":"0HNKL8UNUEH18","s":"ok"} 
+Add / Subscribe Users 
+t - Trans Type “au” 
+uid -  company’s username 
+actid - User Account ID/Client code 
+susertoken – User’s token 
+source - source of the request 
+Sample Request: 
+{"t":"au","uid":" company1","actid":"client1", "source":"API","susertoken":"6de14be….1041c537401d"} 
+Sample Response : 
+{"t":"au","s":"nk","ft":"1695911048","actid":" client1"} 
+Remove / un-subscribe Users 
+t - Trans Type “ru” 
+uid - company’s username 
+actid - User Account ID/client code 
+susertoken – User’s token 
+source - source of the request 
+Sample Request : 
+{"t":"ru","uid":" company1","actid":"client1","susertoken":"SampleUserToken","source":"API"} 
+Sample Response : 
+{"t":"ru","s":"nk","ft":"1695911048","actid":" client1"} 
+Success Response : 
+{"t":"ru","s":"ok","ft":"1695911048","actid":" client1"} 
+Sample Order Feed data : 
+New Order : 
+{"t":"om","uid":" client1","norenordno":"23092800075777","actid":"K01111","qty":"1","prc":"312.40 
+","pcode":"I","remarks":"","prctyp":"LMT","ret":"DAY","dscqty":"0","trantype":"B","exch":"NSE","tsy 
+m":"KHADIM-EQ","status":"PENDING","reporttype":"NewAck","tm":"1695891576","ntm":"804145 
+381","kidid":"1"} 
+Exchange Confirmation : 
+{"t":"om","uid":" client1","norenordno":"23092800075777","actid":"K01111","qty":"1","prc":"312.40 
+","pcode":"I","remarks":"","prctyp":"LMT","ret":"DAY","dscqty":"0","trantype":"B","exch":"NSE","tsy 
+m":"KHADIM-EQ","status":"OPEN","reporttype":"New","tm":"1695891576","ntm":"830301835","ki 
+did":"1","exchordid":"1200000033162697","exch_tm":"28-09-2023 14:29:36"} 
+Trade Confirmation : 
+{"t":"om","uid":" client1","norenordno":"23092800075777","actid":"K01111","qty":"1","prc":"312.40 
+","pcode":"I","remarks":"","prctyp":"LMT","ret":"DAY","dscqty":"0","trantype":"B","exch":"NSE","tsy 
+m":"KHADIM-EQ","status":"COMPLETE","reporttype":"Fill","tm":"1695891576","ntm":"83032943 
+9","kidid":"1","exchordid":"1200000033162697","exch_tm":"28-09-2023 
+14:29:36","flqty":"1","flprc":"312.40","flid":"44780168","fltm":"28-09-2023 
+14:29:36","fillshares":"1","avgprc":"312.40"} 
+Cancel Order : 
+{"t":"om","uid":" client1","norenordno":"23092800075117","actid":"K01111","qty":"15","prc":"272.6 
+5","pcode":"I","remarks":"","prctyp":"SL-LMT","ret":"DAY","dscqty":"0","trantype":"B","exch":"NSE 
+","tsym":"QUICKHEAL-EQ","status":"PENDING","reporttype":"PendingCancel","tm":"169589180 
+6","ntm":"155384529","kidid":"2","exchordid":"1200000032809074","exch_tm":"28-09-2023 
+14:25:51","trgprc":"272.65"} 
+Exchange cancel order confirmation : 
+{"t":"om","uid":" client1","norenordno":"23092800075117","actid":"K01111","qty":"15","prc":"272.6 
+5","pcode":"I","remarks":"","prctyp":"SL-LMT","ret":"DAY","dscqty":"0","trantype":"B","exch":"NSE 
+","tsym":"QUICKHEAL-EQ","status":"CANCELED","reporttype":"Canceled","tm":"1695891806"," 
+ntm":"181595719","kidid":"2","exchordid":"1200000032809074","exch_tm":"28-09-2023 
+14:33:26","cancelqty":"15","trgprc":"272.65"} 
+Modify Order : 
+{"t":"om","uid":" client1","norenordno":"23092800079281","actid":"K01111","qty":"3","prc":"2108.2 
+5","pcode":"I","remarks":"","prctyp":"LMT","ret":"DAY","dscqty":"0","trantype":"S","exch":"NSE","ts 
+ym":"MCX-EQ","status":"PENDING","reporttype":"ModAck","tm":"1695892760","ntm":"80653262 
+4","kidid":"2","exchordid":"1200000035244187","exch_tm":"28-09-2023 14:48:23"} 
+Exchange modify order confirmation : 
+{"t":"om","uid":" client1","norenordno":"23092800079281","actid":"K01111","qty":"3","prc":"2108.2 
+5","pcode":"I","remarks":"","prctyp":"LMT","ret":"DAY","dscqty":"0","trantype":"S","exch":"NSE","ts 
+ym":"MCX-EQ","status":"OPEN","reporttype":"Replaced","tm":"1695892760","ntm":"832668560", 
+"kidid":"2","exchordid":"1200000035244187","exch_tm":"28-09-2023 14:49:20"} 

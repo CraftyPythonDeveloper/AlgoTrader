@@ -1,0 +1,274 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+API Integration
+Ver. 1.0.0
+Swastika Investmart Ltd.
+Table of Contents
+1. GENERAL INSTRUCTIONS .................................................................................................................................................................................................................................. 3
+1.1 REST REQUEST PARAMETERS........................................................................................................................................................................................................................... 3
+1.2 REST RESPONSE PARAMETERS......................................................................................................................................................................................................................... 3
+Support and Escalation .......................................................................................................................................................................................................................................... 5
+2. HISTORICAL DATA.............................................................................................................................................................................................................................................. 6
+2.1 TP SERIES.......................................................................................................................................................................................................................................................... 6
+2.2 EOD DATA......................................................................................................................................................................................................................................................... 9
+1. GENERAL INSTRUCTIONS
+1.1 REST REQUEST PARAMETERS
+Each rest call will have below compulsory request parameter in header
+Bearer <Access Token>
+JWT Authorization header using the Bearer scheme (Example: 'Bearer 12345abcdef')
+Name: Authorization
+In: header
+NOTE: IP whitelisting is compulsory. All APIs are considered as POST method. All the input as well as output data type will JSON formatted
+1.2 REST RESPONSE PARAMETERS
+The response comes as JSON object and response table in each rest description explains you about JSON object parameters -> Parameter with in JSON object
+will be in String format
+Below parameter return in every response:
+ StatusCode [int]
+ Message [string]
+ IsError [bool]
+ ResponseException [object]
+ Result [object]
+SAMPLE
+When Success
+{
+ "StatusCode": 200,
+ "Message": "Request successful.",
+ "IsError": false,
+ "ResponseException": null,
+ "Result": {
+ "Data": {
+ "ResponseId": 1,
+ "ResponseMessage": "Request successful."
+ }
+ }
+}
+When Error
+{
+ "StatusCode": 401,
+ "Message": "Fail",
+ "IsError": true,
+ "ResponseException": {
+ "ExceptionMessage": "Invalid Key or Secret",
+ "Details": null,
+ "ValidationErrors": null
+ },
+ "Result": null
+}
+When Validate
+{
+ "StatusCode": 400,
+ "Message": "Fail",
+ "IsError": true,
+ "ResponseException": {
+ "ExceptionMessage": "Request responded with validation error(s). Please correct the specified validation errors and try again.",
+ "Details": null,
+ "ValidationErrors": [
+ {
+ "Field": "Name",
+ "Message": "Name is required."
+ },
+ {
+ "Field": "Mobile",
+ "Message": "Mobile is required."
+ }
+ ]
+ },
+ "Result": null
+}
+Support and Escalation
+For issues during integration, credential rotation, or production incidents, please contact:
+ Email: technology@swastika.co.in
+ Support Hours: Monday–Friday, 10:00 AM to 6:00 PM IST
+2. HISTORICAL DATA
+2.1 TP SERIES
+DESCRIPTION
+Allow to get data start to end time (minutes)
+
+URL
+<protocol>://<BaseUrl>/HistoricalData/TPSeries
+
+INPUT
+S.No. Parameter Description Mandatory/Comments
+1 Uid User id of the logged in user / Client Code Yes
+2 Exch Exchange (Select from ‘exarr’ Array) Yes
+3 Token Script Token Yes
+4 St Start time (seconds since 1 jan 1970) - Unix epoch time Yes
+5 Et End Time (seconds since 1 jan 1970) - Unix epoch time Yes
+6 Intrv Candle size in minutes ("1", "3", "5", "15", "30", "60", "120", "240") Yes
+SAMPLE
+{
+ "Uid": "DEMO",
+ "Exch": "NSE",
+ "Token": "3045",
+ "St": "1767183509",
+ "Et": "1767684629",
+ "Intrv": "1"
+}
+RESPONSE
+S.No. Parameter Description
+1 ResponseId Response Id
+2 ResponseMessage Response Message
+3 Data Object of Place Order Response (Check below table)
+DATA
+S.No. Parameter Description
+1 Stat Ok / Not_Ok
+2 Time DD/MM/CCYY hh:mm:ss
+3 Ssboe Date,Seconds in 1970 format
+4 Into Interval open
+5 Inth Interval high
+6 Intl Interval low
+7 Intc Interval close
+8 Intvwap Interval vwap
+9 Intv Interval volume
+10 V volume
+11 Intoi Interval io change
+12 Oi oi
+SAMPLE
+{
+ "StatusCode": 200,
+ "Message": "Request successful.",
+ "IsError": false,
+ "ResponseException": null,
+ "Result": {
+ "ResponseId": 1,
+ "ResponseMessage": "Data retrieved successfully.",
+ "Data": [
+ {
+ "Stat": "Ok",
+ "Time": "06-01-2026 12:59:02",
+ "Ssboe": "1767684542",
+ "Into": "1014.00",
+ "Inth": "1014.00",
+ "Intl": "1014.00",
+ "Intc": "1014.00",
+ "Intvwap": "0.00",
+ "Intv": "0",
+ "V": "0",
+ "Intoi": "0",
+ "Oi": "0"
+ },
+ {
+ "Stat": "Ok",
+ "Time": "06-01-2026 12:17:00",
+ "Ssboe": "1767682020",
+ "Into": "999.95",
+ "Inth": "999.95",
+ "Intl": "999.95",
+ "Intc": "999.95",
+ "Intvwap": "0.00",
+ "Intv": "0",
+ "V": "0",
+ "Intoi": "0",
+ "Oi": "0"
+ }
+ ]
+ }
+}
+Fail:
+{
+ "StatusCode": 404,
+ "Message": "Fail",
+ "IsError": true,
+ "ResponseException": {
+ "ExceptionMessage": "Error Occurred : 5 \"no data\"",
+ "Details": null,
+ "ValidationErrors": null
+ },
+ "Result": null
+}
+2.2 EOD DATA
+DESCRIPTION
+Allow to get EOD data.
+URL
+<protocol>://<BaseUrl>/HistoricalData/EODData
+
+INPUT
+S.No. Parameter Description Mandatory/Comments
+1 Uid Logged in User Id / Client Code Yes
+2 Sym Symbol name - Exchange:Symbol - "NSE:RELIANCE-EQ" Yes
+3 From From date (seconds since 1 jan 1970) - Unix epoch time Yes
+4 To To date (seconds since 1 jan 1970) - Unix epoch time Yes
+SAMPLE
+{
+ "Uid": "DEMO",
+ "Sym": "NSE:SBIN-EQ",
+ "From": "1694131200",
+ "To": "1730851200"
+}
+RESPONSE
+S.No. Parameter Description
+1 ResponseId Response Id
+2 ResponseMessage Response Message
+3 Data Object of Place Order Response (Check below table)
+DATA
+S.No. Parameter Description
+1 Time Ok / Not_Ok (Success or failure indication)
+2 Ssboe Response received time
+3 Into This field will be available only on success
+4 Inth Total credits available for order
+5 Intl Total margin used
+6 Intc Margin used prev
+7 Intv Order margin
+SAMPLE
+{
+ "StatusCode": 200,
+ "Message": "Request successful.",
+ "IsError": false,
+ "ResponseException": null,
+ "Result": {
+ "ResponseId": 1,
+ "ResponseMessage": "Data retrieved successfully.",
+ "Data": [
+ {
+ "Time": "05-JUL-2024",
+ "Ssboe": "1720137600",
+ "Into": "838.00",
+ "Inth": "861.25",
+ "Intl": "837.00",
+ "Intc": "859.75",
+ "Intv": "24873722.00"
+ },
+ {
+ "Time": "01-JAN-2024",
+ "Ssboe": "1704067200",
+ "Into": "642.20",
+ "Inth": "646.90",
+ "Intl": "638.00",
+ "Intc": "641.35",
+ "Intv": "8295548.00"
+ }
+ ]
+ }
+}
+Fail:
+{
+ "StatusCode": 404,
+ "Message": "Fail",
+ "IsError": true,
+ "ResponseException": {
+ "ExceptionMessage": "Invalid Input : jData is not valid json object",
+ "Details": null,
+ "ValidationErrors": null
+ },
+ "Result": null
+}
+ 
