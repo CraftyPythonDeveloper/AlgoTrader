@@ -13,6 +13,8 @@ aes-everywhere = "*"
 websocket-client = "*"
 sqlalchemy = "*"
 pyodbc = "*"
+ipykernel = "*"
+nest-asyncio = "*"
 
 [dev-packages]
 

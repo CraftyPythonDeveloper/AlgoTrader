@@ -30,23 +30,22 @@ class HistoricalData(Base):
     
     id = Column(Integer, primary_key=True, autoincrement=True)
     symbol = Column(String(50), nullable=False)
-    stat = Column(String(20))
     time = Column(String(50))
-    ssboe = Column(Integer, index=True)
-    into = Column(Float)
-    inth = Column(Float)
-    intl = Column(Float)
-    intc = Column(Float)
-    intvwap = Column(Float)
-    intv = Column(Integer)
-    v = Column(Integer)
+    timestamp = Column(Integer, index=True)
+    open = Column(Float)
+    high = Column(Float)
+    low = Column(Float)
+    close = Column(Float)
+    vwap = Column(Float)
+    interval = Column(Integer)
+    volume = Column(Integer)
     intoi = Column(Integer)
     oi = Column(Integer)
 
 class SwastikaBroker:
     def __init__(self):
-        self.api_url = os.getenv("ApiUrl", "https://stagingpartnerapi.swastika.co.in")
-        self.redirect_url = os.getenv("RedirectUrl", "https://stagingjustradekb.swastika.co.in")
+        self.api_url = os.getenv("ApiUrl", "https://partnerapi.swastika.co.in")
+        self.redirect_url = os.getenv("RedirectUrl", "https://trade.swastika.co.in")
         
         self.x_api_key = os.getenv("XApiKey", "")
         # Assuming AccessKey refers to APIOwner / apikey as per standard configs
@@ -305,6 +304,9 @@ class SwastikaBroker:
             "Intrv": str(intrv)
         }
         response = requests.post(url, headers=self._get_auth_headers(), json=payload)
+        if not response.ok or response.json()["Message"] == "Fail":
+            print(f"*******************{response.json()}*********")
+            raise AssertionError("Unable to get the data from historical data api")
         return response.json()
 
     def get_eod_data(self, sym: str = "NSE:SBIN-EQ", from_date: Optional[int] = None, to_date: Optional[int] = None) -> Dict[str, Any]:
@@ -479,10 +481,10 @@ class SwastikaBroker:
             reader = csv.DictReader(f)
             for row in reader:
                 if row.get("Exchange") == exch:
-                    if symbol and row.get("TradingSymbol") != symbol:
+                    if symbol and row.get("Symbol") != symbol:
                         continue
-                    if row.get("TradingSymbol") and row.get("Token"):
-                        symbol_map.append((row.get("TradingSymbol"), row.get("Token")))
+                    if row.get("Symbol") and row.get("Token"):
+                        symbol_map.append((row.get("Symbol"), row.get("Token")))
         
         logger.info(f"Loaded {len(symbol_map)} symbols to sync from {exch}.")
         Session = sessionmaker(bind=self._engine)
@@ -508,16 +510,15 @@ class SwastikaBroker:
                     for rec in records:
                         obj = HistoricalData(
                             symbol=sym,
-                            stat=rec.get("Stat"),
                             time=rec.get("Time"),
-                            ssboe=int(rec.get("Ssboe", 0)) if rec.get("Ssboe") else None,
-                            into=float(rec.get("Into", 0)) if rec.get("Into") else 0.0,
-                            inth=float(rec.get("Inth", 0)) if rec.get("Inth") else 0.0,
-                            intl=float(rec.get("Intl", 0)) if rec.get("Intl") else 0.0,
-                            intc=float(rec.get("Intc", 0)) if rec.get("Intc") else 0.0,
-                            intvwap=float(rec.get("Intvwap", 0)) if rec.get("Intvwap") else 0.0,
-                            intv=int(rec.get("Intv", 0)) if rec.get("Intv") else 0,
-                            v=int(rec.get("V", 0)) if rec.get("V") else 0,
+                            timestamp=int(rec.get("Ssboe", 0)) if rec.get("Ssboe") else None,
+                            open=float(rec.get("Into", 0)) if rec.get("Into") else 0.0,
+                            high=float(rec.get("Inth", 0)) if rec.get("Inth") else 0.0,
+                            low=float(rec.get("Intl", 0)) if rec.get("Intl") else 0.0,
+                            close=float(rec.get("Intc", 0)) if rec.get("Intc") else 0.0,
+                            vwap=float(rec.get("Intvwap", 0)) if rec.get("Intvwap") else 0.0,
+                            interval=int(rec.get("Intv", 0)) if rec.get("Intv") else 0,
+                            volume=int(rec.get("V", 0)) if rec.get("V") else 0,
                             intoi=int(rec.get("Intoi", 0)) if rec.get("Intoi") else 0,
                             oi=int(rec.get("Oi", 0)) if rec.get("Oi") else 0
                         )
