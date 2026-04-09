@@ -429,10 +429,10 @@ class SwastikaBroker:
         Example:
             broker.validate_db_config()
         """
-        host = os.getenv("HOST")
-        port = os.getenv("PORT", "1433")
-        username = os.getenv("USERNAME")
-        password = os.getenv("PASSWORD")
+        host = os.getenv("DB_HOST")
+        port = os.getenv("DB_PORT", "1433")
+        username = os.getenv("DB_USERNAME")
+        password = os.getenv("DB_PASSWORD")
         db_name = os.getenv("DATABASE_NAME")
         driver = os.getenv("DB_DRIVER", "ODBC Driver 17 for SQL Server")
         
